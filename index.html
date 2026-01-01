@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | Independent Initiative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #e8e4d9; /* Deep warm paper tone from image */
+            --ink: #1a1a1a;
+            --border-heavy: 2px solid #1a1a1a;
+            --border-light: 1px solid rgba(26, 26, 26, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            padding: 20px;
+        }
+
+        /* High-contrast Pulp/Noise Texture */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.4;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .serif { font-family: 'Libre Baskerville', serif; }
+
+        /* Structural Frames from the Image */
+        .main-frame {
+            border: var(--border-heavy);
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            background: var(--bg-paper);
+        }
+
+        .section-box {
+            border-bottom: var(--border-heavy);
+            padding: 40px;
+        }
+
+        .card {
+            border: var(--border-light);
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-bar {
+            border-bottom: var(--border-heavy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            background: var(--bg-paper);
+            z-index: 50;
+        }
+
+        .btn-black {
+            background: var(--ink);
+            color: var(--bg-paper);
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: opacity 0.2s;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--ink);
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .label-tiny {
+            font-size: 0.65rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.7;
+        }
+
+        h2.section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="texture-overlay"></div>
+
+    <div class="main-frame">
+        <nav class="nav-bar">
+            <div class="text-2xl font-black tracking-tighter serif">NOVA</div>
+            <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-widest">
+                <a href="#work" class="hover:underline">Work</a>
+                <a href="#focus" class="hover:underline">Focus</a>
+                <a href="#products" class="hover:underline">Products</a>
+                <a href="#team" class="hover:underline">Team</a>
+                <a href="#legal" class="hover:underline">Legal</a>
+            </div>
+            <a href="#hero" class="btn-outline">Index</a>
+        </nav>
+
+        <section id="hero" class="section-box text-center py-32">
+            <span class="label-tiny">CURRENT PHASE — Foundation</span>
+            <h1 class="text-7xl md:text-9xl serif mb-8">NOVA</h1>
+            <p class="text-xl md:text-2xl italic serif max-w-2xl mx-auto mb-10">
+                “Technology with purpose, transparency, and long-term vision.”
+            </p>
+            <a href="#work" class="btn-black">View Our Work</a>
+        </section>
+
+        <section id="work" class="section-box">
+            <h2 class="section-title">Work</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card">
+                    <span class="label-tiny">01 / IDENTITY</span>
+                    <h3 class="serif text-2xl mb-4 font-bold">Independent Initiative</h3>
+                    <p class="text-sm leading-relaxed mb-6">Built on the philosophy of transparency and deliberate, solo-driven technical exploration.</p>
+                </div>
+                <div class="card">
+                    <span class="label-tiny">02 / MISSION</span>
+                    <h3 class="serif text-2xl mb-4 font-bold">Non-profit Mindset</h3>
+                    <p class="text-sm leading-relaxed mb-6">Learning-driven, not scale-driven. We prioritize deep systems understanding over rapid expansion.</p>
+                    <div class="mt-auto"><span class="btn-black cursor-default">Building Now</span></div>
+                </div>
+                <div class="card bg-black/5">
+                    <span class="label-tiny">03 / FOCUS</span>
+                    <p class="text-xs italic leading-loose">"We build to learn. Our history is defined by shipping functional tools that validate technical concepts."</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="section-box">
+            <h2 class="section-title">Products</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card">
+                    <span class="label-tiny">Commercial Prototype</span>
+                    <h3 class="serif text-4xl mb-4 italic">+Translator</h3>
+                    <p class="text-sm mb-6">A small-scale commercial web application focused on linguistic logic.</p>
+                    <button class="btn-outline w-fit">View Work</button>
+                </div>
+                <div class="card">
+                    <span class="label-tiny">Logic Exploration</span>
+                    <h3 class="serif text-4xl mb-4 italic">Breakout</h3>
+                    <p class="text-sm mb-6">Experimental commercial game built to validate canvas rendering and physics.</p>
+                    <button class="btn-outline w-fit">View Work</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="focus" class="section-box">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="section-title">Focus Areas</h2>
+                    <ul class="space-y-4 text-sm font-bold uppercase tracking-tighter">
+                        <li class="border-b var(--border-light) pb-2 flex justify-between"><span>Learning by building</span> <span>01</span></li>
+                        <li class="border-b var(--border-light) pb-2 flex justify-between"><span>AI Experimentation</span> <span>02</span></li>
+                        <li class="border-b var(--border-light) pb-2 flex justify-between"><span>Simplicity over scale</span> <span>03</span></li>
+                    </ul>
+                </div>
+                <div id="team">
+                    <h2 class="section-title">Team</h2>
+                    <div class="card">
+                        <p class="serif italic text-lg mb-4">Independent Contributor</p>
+                        <p class="text-xs uppercase leading-loose opacity-60">No employees. No partners. No investors. No external workforce.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="legal" class="p-10 text-center">
+            <div class="max-w-xl mx-auto">
+                <h2 class="label-tiny">Legal & Disclosure</h2>
+                <p class="text-[10px] uppercase leading-relaxed tracking-widest opacity-60">
+                    Unregistered initiative. No legal entity. Experimental products provided as-is. No warranties or public services offered.
+                </p>
+                <div class="mt-10 text-[9px] font-bold">NOVA — 2026</div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="h-20"></div> </body>
+</html>
